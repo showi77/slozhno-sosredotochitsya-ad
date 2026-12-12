@@ -2,4 +2,346 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  min-block-size: 100vh;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Шапка */
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  block-size: 100vh;
+  min-block-size: var(--min-block-size);
+  padding: var(--page-padding);
+}
+
+.header__rec {
+  display: var(--rec-display);
+  position: absolute;
+  top: var(--decor-offset);
+  right: 39px;
+  color: var(--accent-color);
+  font-size: 18px;
+  line-height: 25px;
+  text-transform: uppercase;
+}
+
+.header__rec::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  inline-size: 9px;
+  block-size: 9px;
+  margin: -5px -20px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+}
+
+.header__theme-menu {
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  padding: 0 12px;
+  border: 1px solid transparent;
+  color: var(--border-color);
+  font-size: 18px;
+  line-height: 24px;
+  text-transform: lowercase;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.header__theme-menu-button_active {
+  border-color: var(--border-color);
+  pointer-events: none;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--border-color-hover);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom-color: var(--border-color);
+}
+
+.header__title {
+  grid-row: 2;
+  justify-self: start;
+  color: var(--title-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.85;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__text {
+  grid-row: 3;
+  justify-self: end;
+  align-self: center;
+  inline-size: 100%;
+  font-weight: 700;
+}
+
+.title-decor {
+  color: var(--title-decor-text);
+  background-color: var(--title-decor-bg);
+}
+
+/* Декоративные уголки */
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: "";
+  position: absolute;
+  inline-size: var(--decor-size);
+  block-size: var(--decor-size);
+  border: 1px solid var(--border-color);
+}
+
+.decorated-zone::after {
+  top: var(--decor-offset);
+  right: var(--decor-offset);
+  border-bottom: none;
+  border-left: none;
+}
+
+.decorated-zone::before {
+  bottom: var(--decor-offset);
+  left: var(--decor-offset);
+  border-top: none;
+  border-right: none;
+}
+
+/* Основной контент */
+
+.content {
+  display: grid;
+  gap: var(--content-gap);
+  padding: var(--content-padding);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--section-gap);
+}
+
+.section__title,
+.card__title,
+.card__subtitle,
+.gallery__title,
+.footer__title {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.section__title {
+  font-weight: 700;
+}
+
+.section__content {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.card {
+  display: grid;
+  gap: var(--text-gap);
+  align-content: start;
+}
+
+.card__title {
+  font-weight: 700;
+}
+
+.card__subtitle {
+  font-weight: 400;
+}
+
+.card__text {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.link:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+.link:focus {
+  outline: none;
+}
+
+.link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+/* Галерея */
+
+.gallery {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__title {
+  font-weight: 400;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.gallery__image {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Подвал */
+
+.footer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: 100vh;
+  min-block-size: var(--min-block-size);
+  padding: var(--page-padding);
+}
+
+.footer__title {
+  color: var(--title-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* Планшет и десктоп */
+
+@media (min-width: 768px) {
+  :root {
+    --content-gap: 80px;
+    --content-padding: 60px 20px;
+    --page-padding: 20px;
+    --decor-offset: 20px;
+  }
+
+  .header__rec {
+    top: 20px;
+    right: 49px;
+  }
+
+  .header__title {
+    margin-left: -20px;
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__text {
+    inline-size: 50%;
+  }
+
+  .section {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .section__content {
+    grid-column: 2;
+  }
+
+  .section_type_cards .section__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .section_type_cards .section__content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .gallery {
+    gap: 20px;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .gallery__image {
+    block-size: 100%;
+  }
+
+  .gallery__image:nth-child(1) {
+    grid-column: span 2;
+  }
+
+  .gallery__image:nth-child(2),
+  .gallery__image:nth-child(3) {
+    grid-row: span 2;
+  }
+
+  .gallery__image:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 1024px) {
+  .header__theme-menu {
+    justify-self: center;
+    align-self: start;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .section {
+    grid-template-columns: 32% 1fr;
+  }
+
+  .section_type_cards .section__content {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

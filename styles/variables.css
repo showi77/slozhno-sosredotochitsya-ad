@@ -2,3 +2,33 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+
+:root {
+  /* Основная (тёмная) тема */
+  --bg-color: #000028;
+  --bg-image: url("../images/cover-image-dark.png");
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --border-color: #ff0070;
+  --border-color-hover: rgba(255, 0, 112, 0.4);
+  --title-decor-bg: #ff0070;
+  --title-decor-text: #000028;
+  --rec-display: block;
+
+  /* Шрифт */
+  --font-family: "IBM Plex Mono", monospace;
+  --font-size: 18px;
+  --line-height: 1.3;
+
+  /* Отступы и размеры */
+  --content-gap: 50px;
+  --content-padding: 40px 10px;
+  --section-gap: 20px;
+  --card-gap: 20px;
+  --text-gap: 10px;
+  --page-padding: 10px;
+  --decor-size: 25px;
+  --decor-offset: 10px;
+  --min-block-size: 668px;
+}
